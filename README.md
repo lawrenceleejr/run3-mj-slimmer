@@ -34,6 +34,10 @@ Takes a ScoutingNanoAOD ROOT file and produces a smaller ROOT file containing on
 | `ScoutingMET_pt`, `ScoutingMET_phi` | scalar | MET (if present) |
 | `nGenJet` | scalar `int32` | Generator-level ak4 jet multiplicity (MC-only) |
 | `GenJet_pt/eta/phi/mass` | jagged | Generator-level ak4 jet 4-vector (MC-only) |
+| `nGenPart` | scalar `int32` | Generator-level particle multiplicity (MC-only) |
+| `GenPart_pt/eta/phi/mass` | jagged | Generator particle 4-vector (MC-only) |
+| `GenPart_pdgId/status/charge` | jagged | PDG id, Pythia status, electric charge (MC-only) |
+| `GenPart_genPartIdxMother` | jagged | Index of first mother in `GenPart` (-1 if none) (MC-only) |
 
 Branches not present in the input file are silently skipped.
 
