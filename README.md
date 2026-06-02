@@ -32,6 +32,12 @@ Takes a ScoutingNanoAOD ROOT file and produces a smaller ROOT file containing on
 | `ScoutingPFJet_HFHadronMultiplicity` | jagged | HF hadron count |
 | `ScoutingRho_fixedGridRhoFastjetAll` | scalar | Pileup rho (if present) |
 | `ScoutingMET_pt`, `ScoutingMET_phi` | scalar | MET (if present) |
+| `nGenJet` | scalar `int32` | GenJet multiplicity (MC only, if present) |
+| `GenJet_pt/eta/phi/mass` | jagged | Gen-level ak4 jets from visible gen particles (MC only) |
+| `nGenPart` | scalar `int32` | Generator-level particle multiplicity (MC only, if present) |
+| `GenPart_pt/eta/phi/mass` | jagged | Gen particle 4-vector (MC only) |
+| `GenPart_pdgId/status/charge` | jagged | PDG id, Pythia status, electric charge (MC only) |
+| `GenPart_genPartIdxMother` | jagged | Index of first mother in `GenPart` (-1 if none) (MC only) |
 
 Branches not present in the input file are silently skipped.
 
