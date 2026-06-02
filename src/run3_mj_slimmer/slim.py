@@ -99,6 +99,40 @@ GEN_PART_BRANCHES = [
     "GenPart_genPartIdxMother",
 ]
 
+# Per-event scalar generator weight branches (MC-only). Standard NanoAOD names.
+GEN_WEIGHT_SCALAR_BRANCHES = [
+    "genWeight",
+    "Generator_weight",
+    "Generator_binvar",
+    "Generator_scalePDF",
+    "Generator_x1",
+    "Generator_x2",
+    "Generator_xpdf1",
+    "Generator_xpdf2",
+    "Generator_id1",
+    "Generator_id2",
+    "LHEWeight_originalXWGTUP",
+    "LHE_HT",
+    "LHE_HTIncoming",
+    "LHE_Vpt",
+    "LHE_AlphaS",
+    "LHE_Njets",
+    "LHE_Nb",
+    "LHE_Nc",
+    "LHE_Nuds",
+    "LHE_Nglu",
+    "LHE_NpNLO",
+    "LHE_NpLO",
+]
+
+# Per-event variable-length generator weight arrays (MC-only). Standard NanoAOD names.
+GEN_WEIGHT_VECTOR_BRANCHES = [
+    "LHEScaleWeight",
+    "LHEPdfWeight",
+    "LHEReweightingWeight",
+    "PSWeight",
+]
+
 
 _REQUIRED_METADATA_KEYS = {
     "version": str,
@@ -172,6 +206,8 @@ def slim(
         optional_branches = _available(tree_keys, OPTIONAL_EVENT_BRANCHES)
         gen_jet_branches = _available(tree_keys, GEN_JET_BRANCHES)
         gen_part_branches = _available(tree_keys, GEN_PART_BRANCHES)
+        gen_weight_scalar_branches = _available(tree_keys, GEN_WEIGHT_SCALAR_BRANCHES)
+        gen_weight_vector_branches = _available(tree_keys, GEN_WEIGHT_VECTOR_BRANCHES)
 
         if not jet_branches:
             sys.exit(f"No ScoutingPFJet branches found in tree '{in_tree_name}'.")
@@ -179,6 +215,7 @@ def slim(
         read_branches = (
             event_branches + jet_branches + optional_branches
             + gen_jet_branches + gen_part_branches
+            + gen_weight_scalar_branches + gen_weight_vector_branches
         )
 
         print(f"Input:   {input_path}  (tree: {in_tree_name})")
@@ -193,6 +230,10 @@ def slim(
             + (f", {len(optional_branches)} optional" if optional_branches else "")
             + (f", {len(gen_jet_branches)} gen jet" if gen_jet_branches else "")
             + (f", {len(gen_part_branches)} gen part" if gen_part_branches else "")
+            + (
+                f", {len(gen_weight_scalar_branches) + len(gen_weight_vector_branches)} gen weight"
+                if gen_weight_scalar_branches or gen_weight_vector_branches else ""
+            )
         )
 
         # Cutflow: track events surviving each selection stage.
@@ -244,7 +285,10 @@ def slim(
 
                 out_record = {}
 
-                for f in event_branches + optional_branches:
+                for f in (
+                    event_branches + optional_branches
+                    + gen_weight_scalar_branches + gen_weight_vector_branches
+                ):
                     out_record[f] = chunk[f][event_mask]
 
                 out_record["HT"] = ht
